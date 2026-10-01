@@ -231,7 +231,8 @@ export default function piQQBridge(pi: ExtensionAPI): void {
 				notify(ctx, `pi-qq-bridge：${configError ?? "配置不可用"}`);
 				return;
 			}
-			if (getRuntime()?.gateway.getState().state !== "disconnected") {
+			const existing = getRuntime();
+			if (existing && existing.gateway.getState().state !== "disconnected") {
 				ctx.ui.notify("QQ 网关已在运行（/qqbot-status 查看）", "info");
 				return;
 			}

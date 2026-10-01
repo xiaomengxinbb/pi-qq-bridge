@@ -5,6 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 修复
+
+- **#1**：`manual` 模式下首次 `/qqbot-start` 误报"QQ 网关已在运行"——runtime 不存在时
+  `getRuntime()?.gateway.getState().state !== "disconnected"` 恒为真导致提前返回；
+  现先判断 runtime 存在再判断网关状态，并补充回归测试（`test/startup-guard.test.ts`）：
+  首次启动进入创建流程、已连接时防重入提示不变
+
 ## [0.1.0] - 2026-08-07
 
 首个正式发布。完整实现 Pi × QQ 双向通信（私聊 + 群聊），通过 QQ 官方机器人 API v2 接入，采用隔离 AgentSession 架构。
