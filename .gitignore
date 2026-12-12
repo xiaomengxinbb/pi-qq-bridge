@@ -5,3 +5,6 @@ node_modules/
 # 真实本地配置永不提交
 pi-qq-bridge.json
 pi-qq-bridge.lock
+
+# 临时研究脚本（勿入库）
+scripts-tmp/
